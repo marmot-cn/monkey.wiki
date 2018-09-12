@@ -4,8 +4,6 @@
 
 * [框架简介](#abstract)
 * [HelloWorld](https://github.com/chloroplast1983/monkey/wiki/HelloWorld)
-* [目录结构](https://github.com/chloroplast1983/monkey/wiki/Structure)
-* [规范](https://github.com/chloroplast1983/monkey/wiki/Rule)
 
 ## <a name="abstract">框架简介</a>
 
@@ -13,12 +11,16 @@
 
 1. **并行**请求接口.
 2. 接口封装
-	* 超时
-	* 压缩
-	* 日志链的`REQUEST_ID`(配合后端框架使用).
-3. 缓存实现, 以及在分布式场景下基于`rabbitmq`通过事件驱动对缓存更新.
+	* 超时检测
+	* 压缩`gizp`
+	* 日志链的`REQUEST_ID`(配合后端框架使用)
+3. 缓存实现
+	* 片段缓存
+	* 接口缓存
+		* 基于接口实现`304`缓存功能
+		* 基于接口实现`ttl`过期时间缓存功能
 4. 统一错误输出,使用`lastError`
-5. 在上层实现`csrf`检测功能
+5. 在实现`csrf`检测功能
 6. 基于`smarty`框架实现插件:
 	* `csrf`输出`token`值.
 	* `csrf_field`输出`input`隐藏域并填入`csrf`的`token`值.
